@@ -188,7 +188,7 @@ sudo certbot certonly --dns-cloudflare \
 # 3. Copy certificates
 sudo cp /etc/letsencrypt/live/dns.yourdomain.com/fullchain.pem ~/adguard-home/certs/
 sudo cp /etc/letsencrypt/live/dns.yourdomain.com/privkey.pem ~/adguard-home/certs/
-chmod 644 ~/adguard-home/certs/*
+chmod 600 ~/adguard-home/certs/*
 
 # 4. Create docker-compose.yml (see below)
 # 5. Start container
@@ -311,8 +311,8 @@ sudo cp /etc/letsencrypt/live/dns.yourdomain.com/privkey.pem ~/adguard-home/cert
 
 # Set ownership and permissions
 sudo chown $USER:$USER ~/adguard-home/certs/*
-chmod 644 ~/adguard-home/certs/fullchain.pem
-chmod 644 ~/adguard-home/certs/privkey.pem
+chmod 600 ~/adguard-home/certs/fullchain.pem
+chmod 600 ~/adguard-home/certs/privkey.pem
 ```
 
 ---
@@ -557,7 +557,7 @@ cp /etc/letsencrypt/live/${DOMAIN}/privkey.pem ${ADGUARD_CERTS}/
 
 # Set ownership and permissions
 chown ${ADGUARD_USER}:${ADGUARD_USER} ${ADGUARD_CERTS}/*
-chmod 644 ${ADGUARD_CERTS}/*
+chmod 600 ${ADGUARD_CERTS}/*
 
 # Restart AdGuard Home
 docker restart adguardhome
@@ -879,7 +879,7 @@ ssh -L 8080:localhost:8080 user@your-server
 |-------|-------|----------|
 | Certbot parsing error | Wrong cloudflare.ini format | Single line: `dns_cloudflare_api_token = TOKEN` (no quotes) |
 | DNS challenge fails | Propagation too slow | Increase `--dns-cloudflare-propagation-seconds` to 120 |
-| Certificate permission denied | Wrong file permissions | `chmod 644` on both cert files |
+| Certificate permission denied | Wrong file permissions | `chmod 600` on both cert files |
 | "Disabling plain DNS requires encrypted protocol" | DoT port not set | Set DNS-over-TLS port to 853 first |
 | DoH returns "Bad Request" | JSON format not supported | Use binary format - this is normal |
 | Can't access web UI | Port not exposed | Add `127.0.0.1:8080:80` to docker-compose |
